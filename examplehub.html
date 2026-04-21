@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ElectroHUB | Electronics Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f4f7fb;
+  --text:#222;
+  --card:#fff;
+  --primary:#38bdf8;
+  --nav:#0f172a;
+}
+.dark{
+  --bg:#0b1220;
+  --text:#fff;
+  --card:#111827;
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI,sans-serif;
+}
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:var(--nav);
+  color:#fff;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+nav h1{color:var(--primary)}
+nav a{
+  margin-left:15px;
+  cursor:pointer;
+  text-decoration:none;
+  color:#fff;
+}
+nav a:hover{color:var(--primary)}
+.cart{
+  background:var(--primary);
+  padding:3px 8px;
+  border-radius:50%;
+}
+
+/* SECTIONS */
+section{
+  display:none;
+  padding:110px 30px 50px;
+}
+section.active{display:block}
+
+/* HERO */
+.home{
+  min-height:90vh;
+  display:flex;
+  align-items:center;
+}
+.home-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:40px;
+  align-items:center;
+}
+.home-text h1{font-size:3rem}
+.home-text span{color:var(--primary)}
+.home-text p{margin:15px 0;color:gray}
+.home-buttons button{
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  font-weight:600;
+  cursor:pointer;
+  margin-right:10px;
+  background:var(--primary);
+}
+.home-buttons .outline{
+  background:transparent;
+  border:2px solid var(--primary);
+  color:var(--primary);
+}
+.home-image img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 30px 60px rgba(0,0,0,.2);
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:14px;
+  box-shadow:0 15px 30px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.card:hover{transform:translateY(-6px)}
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.card span{color:var(--primary);font-weight:600}
+.card button{
+  width:100%;
+  margin-top:10px;
+  padding:8px;
+  background:var(--primary);
+  border:none;
+  cursor:pointer;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+.modal-box{
+  background:var(--card);
+  padding:25px;
+  width:320px;
+  border-radius:15px;
+  text-align:center;
+}
+
+/* FOOTER */
+footer{
+  background:var(--nav);
+  color:#fff;
+  padding:40px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>⚡ ElectroHUB</h1>
+<div>
+<a onclick="show('home')">Home</a>
+<a onclick="show('products')">Products</a>
+<a onclick="show('about')">About</a>
+<a onclick="show('contact')">Contact</a>
+<a onclick="toggleDark()">🌙</a>
+</div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active home">
+<div class="home-container">
+<div class="home-text">
+<h1>Power Your Life with <span>Smart Electronics</span></h1>
+<p>Latest mobiles, laptops, TVs & accessories</p>
+<div class="home-buttons">
+<button onclick="shopFeatured()">Shop Featured</button>
+<button class="outline" onclick="viewAll()">View All</button>
+</div>
+</div>
+<div class="home-image">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+<h2 style="text-align:center;margin-bottom:30px">Our Products</h2>
+
+<div class="products">
+
+<div class="card featured" data-category="mobile" id="firstProduct">
+<img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97">
+<h3>iPhone 13</h3>
+<span>₹59,999</span>
+<button onclick="openDetails('iPhone 13','₹59,999','Apple A15 chip','https://images.unsplash.com/photo-1598327105666-5b89351aff97')">View Details</button>
+</div>
+
+<div class="card featured" data-category="mobile">
+<img src="https://images.unsplash.com/photo-1600541519467-937869997e34">
+<h3>OnePlus Nord</h3>
+<span>₹29,999</span>
+<button onclick="openDetails('OnePlus Nord','₹29,999','AMOLED Display','https://images.unsplash.com/photo-1600541519467-937869997e34')">View Details</button>
+</div>
+
+<div class="card featured" data-category="laptop">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+<h3>Dell Inspiron</h3>
+<span>₹54,999</span>
+<button onclick="openDetails('Dell Inspiron','₹54,999','Intel i5 Laptop','https://images.unsplash.com/photo-1517336714731-489689fd1ca8')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+<div class="card" data-category="tv">
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6">
+<h3>LG Smart TV</h3>
+<span>₹39,999</span>
+<button onclick="openDetails('LG Smart TV','₹39,999','4K UHD Smart TV','https://images.unsplash.com/photo-1593784991095-a205069470b6')">View Details</button>
+</div>
+
+</div>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="detailsModal">
+<div class="modal-box">
+<img id="detailImg" style="width:100%">
+<h3 id="detailName"></h3>
+<p id="detailDesc"></p>
+<h4 id="detailPrice"></h4>
+<button onclick="closeDetails()">Close</button>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 style="text-align:center">About ElectroHUB</h2>
+<p style="max-width:700px;margin:20px auto;text-align:center">
+ElectroHUB is a modern electronics store delivering quality products with a clean UI.
+</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="text-align:center">
+<h2>Contact Us</h2>
+<p>📞 <a href="tel:+918144933406">+91 81449 33406</a></p>
+<p>✉ <a href="mailto:priyanshuroutrohit@gmail.com">priyanshuroutrohit@gmail.com</a></p>
+</section>
+
+<footer>
+<p>© 2026 ElectroHUB | Designed by Priyanshu</p>
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function toggleDark(){document.body.classList.toggle("dark");}
+
+function openDetails(name,price,desc,img){
+  detailName.innerText=name;
+  detailPrice.innerText=price;
+  detailDesc.innerText=desc;
+  detailImg.src=img;
+  detailsModal.style.display="flex";
+}
+function closeDetails(){detailsModal.style.display="none";}
+
+function shopFeatured(){
+  show('products');
+  setTimeout(()=>filter(p=>p.classList.contains('featured')),200);
+}
+function viewAll(){
+  show('products');
+  setTimeout(()=>filter(()=>true),200);
+}
+function filter(condition){
+  let first=null;
+  document.querySelectorAll('.card').forEach(c=>{
+    if(condition(c)){
+      c.style.display="block";
+      if(!first) first=c;
+    } else c.style.display="none";
+  });
+  if(first) first.scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
